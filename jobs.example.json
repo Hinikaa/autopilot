@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "name": "disk-check",
+      "trigger": { "type": "interval", "seconds": 3600 },
+      "steps": [
+        { "type": "shell", "command": "df -h / | tail -1" }
+      ]
+    },
+    {
+      "name": "morning-report",
+      "trigger": { "type": "at", "time": "09:00" },
+      "steps": [
+        { "type": "shell", "command": "echo report generated" },
+        { "type": "http", "method": "POST", "url": "https://example.com/hooks/report", "body": { "status": "ok" } }
+      ]
+    }
+  ]
+}
