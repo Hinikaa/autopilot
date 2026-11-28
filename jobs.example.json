@@ -4,15 +4,16 @@
       "name": "disk-check",
       "trigger": { "type": "interval", "seconds": 3600 },
       "steps": [
-        { "type": "shell", "command": "df -h / | tail -1" }
+        { "type": "shell", "command": "df -h / | tail -1", "timeout": 5 }
       ]
     },
     {
       "name": "morning-report",
-      "trigger": { "type": "at", "time": "09:00" },
+      "trigger": { "type": "at", "time": "09:00", "days": ["mon", "wed", "fri"] },
+      "env": { "REPORT_ENV": "prod" },
       "steps": [
-        { "type": "shell", "command": "echo report generated" },
-        { "type": "http", "method": "POST", "url": "https://example.com/hooks/report", "body": { "status": "ok" } }
+        { "type": "shell", "command": "echo report ready env=$REPORT_ENV" },
+        { "type": "http", "method": "GET", "url": "https://example.com", "timeout": 5, "retries": 1 }
       ]
     }
   ]
